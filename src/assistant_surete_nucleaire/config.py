@@ -26,10 +26,10 @@ class IndexingConfig:
 
 @dataclass
 class RetrievalConfig:
-    top_k_hybrid: int = 50    # nombre de candidats remontes par la recherche hybride
-    top_k_reranked: int = 5   # nombre de chunks conserves apres reranking
+    top_k_dense: int = 50     # nombre de candidats remontés par le retriever dense seul
+    top_k_hybrid: int = 50    # nombre de candidats remontés par la recherche hybride
+    top_k_reranked: int = 5   # nombre de chunks conservés après reranking
     rrf_k: int = 60           # constante de la formule de fusion RRF (1 / (k + rang))
-
 
 # assistant_surete_nucleaire/config.py (extrait ajouté)
 @dataclass

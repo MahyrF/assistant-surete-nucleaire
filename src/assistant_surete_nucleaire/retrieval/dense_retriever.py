@@ -1,13 +1,16 @@
 # assistant_surete_nucleaire/retrieval/dense_retriever.py
 import pickle
-import numpy as np
 from pathlib import Path
+
+import numpy as np
 from sentence_transformers import SentenceTransformer
+
 from assistant_surete_nucleaire.config import config
 from assistant_surete_nucleaire.ingestion.chunking import Chunk
 
+
 class DenseRetriever:
-    def __init__(self, processed_dir: Path = None):
+    def __init__(self, processed_dir: Path | None = None):
         if processed_dir is None:
             processed_dir = config.paths.processed_dir
         self.processed_dir = Path(processed_dir)
@@ -20,9 +23,9 @@ class DenseRetriever:
         # Modèle d'embedding (identique à l'indexation)
         self.model = SentenceTransformer(config.indexing.embedding_model)
 
-    def retrieve(self, query: str, top_k: int = None) -> list[tuple[Chunk, float]]:
+    def retrieve(self, query: str, top_k: int | None = None) -> list[tuple[Chunk, float]]:
         if top_k is None:
-            top_k = config.top_k_retrieval
+            top_k = config.retrieval.top_k_dense
 
         # Encoder la requête (normalisée)
         query_emb = self.model.encode([query], normalize_embeddings=True)[0]
