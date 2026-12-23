@@ -78,7 +78,7 @@ with st.sidebar:
     st.divider()
 
     st.subheader("Paramètres")
-    st.write("**Top-k retrieval :** 10 chunks")
+    st.write(f"**Top-k retrieval :** {config.retrieval.top_k_reranked} chunks")
     st.write("**Type de recherche :** Hybride + Reranking")
 
     st.divider()
