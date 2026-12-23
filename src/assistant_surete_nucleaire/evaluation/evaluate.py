@@ -46,9 +46,16 @@ def compute_retrieval_metrics(retrieved_ids: list[str], expected_ids: list[str],
 
 
 def check_refusal(answer: str) -> bool:
+    """Heuristique de détection de refus dans le texte de la réponse.
+
+    Source de vérité : le flag `fallback_triggered` (confidence gate).
+    Cette fonction couvre le cas où le LLM refuse lui-même via le prompt
+    de génération, sans que le gate se déclenche.
+    """
     refusal_patterns = [
         r"je ne sais pas",
         r"pas d'information",
+        r"pas d'informations",
         r"hors perimetre",
         r"je ne trouve pas",
         r"aucune information",
@@ -84,7 +91,7 @@ def evaluate_rag_pipeline(retriever_type: str = "dense", limit: int = None, outp
         print("Utilisation du retriever HyDE")
         retriever = HydeRetriever()
         
-    elif retriever_type == "hybride":
+    elif retriever_type == "hybrid":
         print("Utilisation du retriever HYBRIDE (BM25 + Dense + RRF)")
         retriever = HybridRetriever()
 
@@ -161,7 +168,7 @@ def evaluate_rag_pipeline(retriever_type: str = "dense", limit: int = None, outp
             faithfulness_score = None
 
         # --- Comportement attendu (refus) ---
-        refusal_detected = check_refusal(answer)
+        refusal_detected = fallback_triggered or check_refusal(answer)
         refusal_correct = (refusal_detected == (expected_behavior == "refuse"))
 
         # --- Stockage ---
@@ -250,7 +257,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--retriever",
         type=str,
-        choices=["dense", "hyde", "hybride", "reranked"],
+        choices=["dense", "hyde", "hybrid", "reranked"],
         default="dense",
         help="Type de retriever a utiliser"
     )
