@@ -1,16 +1,17 @@
 # prompt_loader.py
-import yaml
+
 import jinja2
-from pathlib import Path
-from typing import Optional
+import yaml
+
 from assistant_surete_nucleaire.config import config
+
 
 class PromptLoader:
     def __init__(self, prompt_dir: str = "prompts"):
         self.prompt_dir = config.paths.base_dir / "prompts"
         self._cache = {}  # Cache pour ne pas relire le YAML à chaque appel
 
-    def load(self, prompt_name: str, version: Optional[str] = None) -> dict:
+    def load(self, prompt_name: str, version: str | None = None) -> dict:
         """
         Charge le fichier YAML. Si version est None, prend le plus récent
         ou celui spécifié dans config (pour l'instant on prend le fichier par défaut).
@@ -22,7 +23,7 @@ class PromptLoader:
         if yaml_path in self._cache:
             return self._cache[yaml_path]
 
-        with open(yaml_path, "r", encoding="utf-8") as f:
+        with open(yaml_path, encoding="utf-8") as f:
             data = yaml.safe_load(f)
 
         self._cache[yaml_path] = data

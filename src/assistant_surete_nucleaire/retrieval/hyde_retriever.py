@@ -1,11 +1,12 @@
 # assistant_surete_nucleaire/retrieval/hyde_retriever.py
-import numpy as np
 from pathlib import Path
 
+import numpy as np
+
 from assistant_surete_nucleaire.config import config
-from assistant_surete_nucleaire.retrieval.dense_retriever import DenseRetriever
 from assistant_surete_nucleaire.generation.generator import Generator
 from assistant_surete_nucleaire.ingestion.chunking import Chunk
+from assistant_surete_nucleaire.retrieval.dense_retriever import DenseRetriever
 
 
 class HydeRetriever(DenseRetriever):

@@ -1,7 +1,9 @@
 # assistant_surete_nucleaire/generation/faithfulness_checker.py
 import ollama
+
 from assistant_surete_nucleaire.config import config
 from assistant_surete_nucleaire.prompts.prompt_loader import PromptLoader
+
 
 class FaithfulnessChecker:
     def __init__(self):

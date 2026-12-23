@@ -1,7 +1,9 @@
 # assistant_surete_nucleaire/generation/generator.py
 import ollama
+
 from assistant_surete_nucleaire.config import config
 from assistant_surete_nucleaire.prompts.prompt_loader import PromptLoader
+
 
 class Generator:
     def __init__(self, prompt_version: str = None):

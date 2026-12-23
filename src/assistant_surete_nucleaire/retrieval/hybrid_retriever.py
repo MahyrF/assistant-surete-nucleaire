@@ -1,11 +1,13 @@
-import numpy as np
 import pickle
 from pathlib import Path
+
+import numpy as np
 from rank_bm25 import BM25Okapi
-from sentence_transformers import SentenceTransformer
+
 from assistant_surete_nucleaire.config import config
 from assistant_surete_nucleaire.ingestion.chunking import Chunk
 from assistant_surete_nucleaire.retrieval.dense_retriever import DenseRetriever
+
 
 class HybridRetriever(DenseRetriever):
     def __init__(self, processed_dir: Path = None):

@@ -1,8 +1,10 @@
 # assistant_surete_nucleaire/retrieval/reranker.py
 import numpy as np
 from sentence_transformers import CrossEncoder
+
 from assistant_surete_nucleaire.config import config
 from assistant_surete_nucleaire.ingestion.chunking import Chunk
+
 
 class Reranker:
     def __init__(self, model_name: str = None):

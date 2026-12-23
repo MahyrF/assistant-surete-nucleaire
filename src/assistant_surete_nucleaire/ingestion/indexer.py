@@ -19,7 +19,6 @@ from pathlib import Path
 import numpy as np
 from rank_bm25 import BM25Okapi
 from sentence_transformers import SentenceTransformer
-from tqdm import tqdm
 
 from assistant_surete_nucleaire.config import config as cfg
 from assistant_surete_nucleaire.ingestion.chunking import Chunk, chunk_all
@@ -82,7 +81,7 @@ def main():
 
     print(f"Terminé. Artefacts écrits dans {PROCESSED_DIR}/")
     print(f"  - chunks.pkl            : {len(chunks)} chunks avec métadonnées")
-    print(f"  - bm25_index.pkl        : index lexical BM25")
+    print("  - bm25_index.pkl        : index lexical BM25")
     print(f"  - dense_embeddings.npy  : matrice ({dense_embeddings.shape})")
 
 

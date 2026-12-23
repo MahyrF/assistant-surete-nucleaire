@@ -8,9 +8,8 @@ et de comparer les scores RAGAS en fonction des reglages.
 Chaque section du pipeline a sa propre dataclass, regroupees dans AppConfig.
 """
 import os
-from pathlib import Path
 from dataclasses import dataclass, field
-from typing import Optional
+from pathlib import Path
 
 
 @dataclass
@@ -40,7 +39,7 @@ class GenerationConfig:
     local_model_faithfulness: str = "llama3.2:3b"
     # alternative (si on repasse sur OpenAI)
     api_llm_model: str = "gpt-3.5-turbo"
-    openai_api_key: Optional[str] = None
+    openai_api_key: str | None = None
     max_tokens: int = 500
     temperature: float = 0.05  # On baisse un peu pour la génération RAG
     prompt_version: str = "v1.0"
@@ -51,9 +50,9 @@ class EvaluationConfig:
     # Nombre de chunks remontes pour l'evaluation (correspond au top_k du retriever)
     top_k_eval: int = 10
     # Le fichier golden dataset
-    golden_dataset_path: Optional[Path] = None
+    golden_dataset_path: Path | None = None
     # Dossier ou sauvegarder les resultats CSV et JSON
-    results_dir: Optional[Path] = None
+    results_dir: Path | None = None
 
 
 @dataclass

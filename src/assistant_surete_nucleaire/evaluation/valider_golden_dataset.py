@@ -29,7 +29,7 @@ def load_golden_dataset() -> dict:
     path = Path(cfg.paths.data_dir) / "golden_dataset.json"
     if not path.exists():
         raise FileNotFoundError(f"{path} introuvable.")
-    with open(path, "r", encoding="utf-8") as f:
+    with open(path, encoding="utf-8") as f:
         return json.load(f)
 
 

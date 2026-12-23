@@ -1,6 +1,5 @@
 # tests/test_retrieval.py
 """Tests unitaires pour les retrievers (dense, hybride, reranked)."""
-from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 import numpy as np

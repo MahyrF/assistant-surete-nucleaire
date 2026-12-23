@@ -1,7 +1,9 @@
 # app_streamlit.py
-import streamlit as st
-import requests
 import time
+
+import requests
+import streamlit as st
+
 from assistant_surete_nucleaire.config import config
 
 # Construction de l'URL à partir de la config
@@ -65,20 +67,20 @@ st.caption("Assistant documentaire basé sur les guides de l'ASN — recherche h
 # ─── SIDEBAR ────────────────────────────────────────────────
 with st.sidebar:
     st.header("Configuration du pipeline")
-    
+
     st.subheader("Modèles")
     st.write(f"**Génération :** {config.generation.local_model_generation}")
     st.write(f"\n\n**Reranking :** {config.reranker.cross_encoder_model}")
     st.write(f"\n\n**Faithfulness :** {config.generation.local_model_faithfulness}")
 
     st.caption("Modèles exécutés localement via Ollama")
-    
+
     st.divider()
-    
+
     st.subheader("Paramètres")
     st.write("**Top-k retrieval :** 10 chunks")
     st.write("**Type de recherche :** Hybride + Reranking")
-    
+
     st.divider()
 
 # ─── INITIALISATION ──────────────────────────────────────
@@ -100,17 +102,17 @@ if question := st.chat_input("Posez votre question sur les documents..."):
         with st.spinner("Recherche et génération en cours..."):
             history = [{"role": m["role"], "content": m["content"]} for m in st.session_state.messages[:-1]]
             start_time = time.time()
-            
+
             try:
                 response = requests.post(API_URL, json={"question": question, "history": history}, timeout=config.api.timeout)
                 elapsed = time.time() - start_time
 
                 if response.status_code == 200:
                     data = response.json()
-                    
+
                     # Réponse principale
                     st.write(data["answer"])
-                    
+
                     # Métriques (fidélité + temps)
                     col1, col2 = st.columns(2)
                     with col1:
@@ -122,11 +124,11 @@ if question := st.chat_input("Posez votre question sur les documents..."):
                             st.markdown("**Fidélité** : N/A")
                     with col2:
                         st.markdown(f"**Temps** : {elapsed:.2f}s")
-                    
+
                     # Question reformulée
                     if data.get("rewritten_question") and data["rewritten_question"] != question:
                         st.caption(f"*Question reformulée : {data['rewritten_question']}*")
-                    
+
                     # Sources
                     if data["sources"]:
                         with st.expander("Sources utilisées", expanded=False):
@@ -141,7 +143,7 @@ if question := st.chat_input("Posez votre question sur les documents..."):
                                 else:
                                     score_class = "score-low"
                                     label = "Peu pertinent"
-                                
+
                                 st.markdown(f"""
                                 <div class="source-card">
                                     <div class="source-title">{src['doc_title']}</div>
@@ -151,16 +153,16 @@ if question := st.chat_input("Posez votre question sur les documents..."):
                                 """, unsafe_allow_html=True)
                     else:
                         st.info("Aucune source spécifique n'a été citée dans cette réponse.")
-                    
+
                     # Fallback
                     if data.get("fallback_triggered", False):
                         st.markdown(
                             '<div class="fallback-warning">Mode fallback activé — les documents récupérés ne sont pas assez fiables pour répondre avec certitude.</div>',
                             unsafe_allow_html=True
                         )
-                    
+
                     st.session_state.messages.append({"role": "assistant", "content": data["answer"]})
-                    
+
                 else:
                     st.error(f"Erreur API : {response.status_code}")
                     if response.text:

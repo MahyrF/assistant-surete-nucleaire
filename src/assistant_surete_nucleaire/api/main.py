@@ -1,14 +1,14 @@
 # assistant_surete_nucleaire/api/main.py
-from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel
-from typing import List, Optional
 import time
 
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
+
 from assistant_surete_nucleaire.config import config
-from assistant_surete_nucleaire.retrieval.reranked_retriever import RerankedRetriever
-from assistant_surete_nucleaire.generation.generator import Generator
 from assistant_surete_nucleaire.generation.faithfulness_checker import FaithfulnessChecker
+from assistant_surete_nucleaire.generation.generator import Generator
 from assistant_surete_nucleaire.generation.query_rewriter import QueryRewriter
+from assistant_surete_nucleaire.retrieval.reranked_retriever import RerankedRetriever
 
 app = FastAPI(
     title="Assistant Sûreté Nucléaire - RAG API",
@@ -24,7 +24,7 @@ rewriter = QueryRewriter()
 
 class ChatRequest(BaseModel):
     question: str
-    history: Optional[List[dict]] = []
+    history: list[dict] | None = []
 
 class Source(BaseModel):
     doc_title: str
@@ -34,10 +34,10 @@ class Source(BaseModel):
 
 class ChatResponse(BaseModel):
     answer: str
-    sources: List[Source]          # TOUJOURS les top chunks, pas d'extraction
+    sources: list[Source]          # TOUJOURS les top chunks, pas d'extraction
     faithfulness_score: float
     fallback_triggered: bool
-    rewritten_question: Optional[str] = None
+    rewritten_question: str | None = None
     processing_time: float
 
 @app.post("/chat", response_model=ChatResponse)

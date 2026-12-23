@@ -8,20 +8,22 @@ sys.modules['langchain_community.chat_models.vertexai'] = MagicMock()
 sys.modules['langchain_community.chat_models.vertexai'].ChatVertexAI = object()
 
 # assistant_surete_nucleaire/evaluation/evaluate.py
+import argparse
 import json
 import re
-import argparse
+
 import pandas as pd
 from tqdm import tqdm
 
 from assistant_surete_nucleaire.config import config
-from assistant_surete_nucleaire.retrieval.dense_retriever import DenseRetriever
-from assistant_surete_nucleaire.retrieval.hyde_retriever import HydeRetriever
-from assistant_surete_nucleaire.retrieval.hybrid_retriever import HybridRetriever
-from assistant_surete_nucleaire.retrieval.reranked_retriever import RerankedRetriever
-from assistant_surete_nucleaire.generation.generator import Generator
 from assistant_surete_nucleaire.generation.faithfulness_checker import FaithfulnessChecker
+from assistant_surete_nucleaire.generation.generator import Generator
 from assistant_surete_nucleaire.generation.query_rewriter import QueryRewriter
+from assistant_surete_nucleaire.retrieval.dense_retriever import DenseRetriever
+from assistant_surete_nucleaire.retrieval.hybrid_retriever import HybridRetriever
+from assistant_surete_nucleaire.retrieval.hyde_retriever import HydeRetriever
+from assistant_surete_nucleaire.retrieval.reranked_retriever import RerankedRetriever
+
 
 def compute_retrieval_metrics(retrieved_ids: list[str], expected_ids: list[str], k: int = 10):
     """Calcule les metriques de retrieval pour une question."""
@@ -70,8 +72,8 @@ def evaluate_rag_pipeline(retriever_type: str = "dense", limit: int = None, outp
     golden_path = config.evaluation.golden_dataset_path
     if not golden_path.exists():
         raise FileNotFoundError(f"Golden dataset non trouve : {golden_path}")
-    
-    with open(golden_path, "r", encoding="utf-8") as f:
+
+    with open(golden_path, encoding="utf-8") as f:
         data = json.load(f)
 
     questions = data["questions"]
@@ -90,7 +92,7 @@ def evaluate_rag_pipeline(retriever_type: str = "dense", limit: int = None, outp
     elif retriever_type == "hyde":
         print("Utilisation du retriever HyDE")
         retriever = HydeRetriever()
-        
+
     elif retriever_type == "hybrid":
         print("Utilisation du retriever HYBRIDE (BM25 + Dense + RRF)")
         retriever = HybridRetriever()
@@ -115,7 +117,7 @@ def evaluate_rag_pipeline(retriever_type: str = "dense", limit: int = None, outp
         original_question = item["question"]
         expected_ids = item.get("expected_chunk_ids", [])
         expected_behavior = item.get("expected_behavior", "answer")
-        reference_answer = item.get("reference_answer", "")
+        item.get("reference_answer", "")
         conversation_history = item.get("conversation_history", [])
 
         # --- Reecriture de la requete (si historique) ---
@@ -128,7 +130,7 @@ def evaluate_rag_pipeline(retriever_type: str = "dense", limit: int = None, outp
         top_k = config.evaluation.top_k_eval
         retrieved = retriever.retrieve(question, top_k=top_k)
         retrieved_ids = [chunk.chunk_id for chunk, _ in retrieved]
-        retrieved_texts = [chunk.text for chunk, _ in retrieved]
+        [chunk.text for chunk, _ in retrieved]
         retrieved_chunk_objects = [chunk for chunk, _ in retrieved]
 
         # --- Confidence Gate (avant generation) ---
@@ -247,7 +249,7 @@ def evaluate_rag_pipeline(retriever_type: str = "dense", limit: int = None, outp
             "refusal": refusal_agg,
         }, f, indent=2)
 
-    print(f"\nResultats sauvegardes :")
+    print("\nResultats sauvegardes :")
     print(f"  - {csv_path}")
     print(f"  - {json_path}")
 

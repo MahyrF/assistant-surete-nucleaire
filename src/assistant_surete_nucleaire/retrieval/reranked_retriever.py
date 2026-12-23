@@ -1,8 +1,10 @@
 from pathlib import Path
+
 from assistant_surete_nucleaire.config import config
+from assistant_surete_nucleaire.ingestion.chunking import Chunk
 from assistant_surete_nucleaire.retrieval.hybrid_retriever import HybridRetriever
 from assistant_surete_nucleaire.retrieval.reranker import Reranker
-from assistant_surete_nucleaire.ingestion.chunking import Chunk
+
 
 class RerankedRetriever(HybridRetriever):
     def __init__(self, processed_dir: Path = None):
