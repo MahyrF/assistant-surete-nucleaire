@@ -75,7 +75,7 @@ async def chat(request: ChatRequest):
         #    (les 5 premiers chunks, soit les plus pertinents selon le reranker)
         sources = []
         if not fallback and chunks:
-            for chunk, score in chunks[:5]:  # On prend les 5 meilleurs
+            for chunk, score in chunks: # les x meilleurs
                 sources.append(Source(
                     doc_title=chunk.doc_title,
                     page=chunk.page,
