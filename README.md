@@ -171,7 +171,7 @@ docker exec -it rag-ollama ollama pull llama3.2:3b
 ### 4. Ingérer les documents (PDF dans data/raw/)
 
 ```bash
-docker-compose run --rm api python -m assistant_surete_nucleaire.ingestion.indexer
+docker-compose run --rm api python3 -m assistant_surete_nucleaire.ingestion.indexer
 ```
 
 ### 5. Accéder à l'interface Streamlit
