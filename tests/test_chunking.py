@@ -9,7 +9,6 @@ On teste uniquement la logique qui peut casser silencieusement :
 import pytest
 
 from assistant_surete_nucleaire.ingestion.chunking import (
-    Chunk,
     chunk_document,
     split_into_sentences,
 )
