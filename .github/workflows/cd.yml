@@ -1,0 +1,34 @@
+name : CD
+
+on:
+  push:
+    branches : [main]
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  IMAGE_NAME: ghrc.io/${{ github.repository }}
+
+jobs:
+  build-and-push:
+    runs-on : ubuntu-latest
+    steps:
+      - uses: actions/checkout@v10
+
+      - name: Login to GitHub Container Registry
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and oush Docker image
+        uses : docker/build-push-action@v7
+        with:
+          context : .
+          push: true
+          tags: |
+            ${{ env.IMAGE_NAME }}:latest
+            ${{ env.IMAGE_NAME }}${{ github.sha }}

@@ -1,0 +1,30 @@
+name : CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v10
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10
+        with:
+          python-version : "3.10"
+
+      - name: Install dependances
+        run: uv sync --frozen --dev
+
+      - name: Run ruff
+        run: uv run ruff check .
+
+      - name: Run tests
+        run: uv run pytest -v
