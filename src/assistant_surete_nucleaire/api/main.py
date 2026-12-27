@@ -1,9 +1,9 @@
 # assistant_surete_nucleaire/api/main.py
 import time
+from functools import lru_cache
 
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-from functools import lru_cache
 
 from assistant_surete_nucleaire.config import config
 from assistant_surete_nucleaire.generation.faithfulness_checker import FaithfulnessChecker

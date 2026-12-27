@@ -4,7 +4,7 @@
 On mocke retriever/generator/checker/rewriter pour tester uniquement la
 logique de chat() sans dépendre d'Ollama ni des index sur disque.
 """
-from unittest.mock import patch, MagicMock
+from unittest.mock import MagicMock, patch
 
 import pytest
 
