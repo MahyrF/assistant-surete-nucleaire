@@ -3,6 +3,7 @@ import time
 
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
+from functools import lru_cache
 
 from assistant_surete_nucleaire.config import config
 from assistant_surete_nucleaire.generation.faithfulness_checker import FaithfulnessChecker
@@ -16,11 +17,23 @@ app = FastAPI(
     version="1.0.0"
 )
 
-# Initialisation du pipeline (une seule fois)
-retriever = RerankedRetriever()
-generator = Generator()
-checker = FaithfulnessChecker()
-rewriter = QueryRewriter()
+
+@lru_cache(maxsize=1)
+def get_retriever():
+    return RerankedRetriever()
+
+@lru_cache(maxsize=1)
+def get_generator():
+    return Generator()
+
+@lru_cache(maxsize=1)
+def get_checker():
+    return FaithfulnessChecker()
+
+@lru_cache(maxsize=1)
+def get_rewriter():
+    return QueryRewriter()
+
 
 class ChatRequest(BaseModel):
     question: str
@@ -42,6 +55,10 @@ class ChatResponse(BaseModel):
 
 @app.post("/chat", response_model=ChatResponse)
 async def chat(request: ChatRequest):
+    retriever = get_retriever()
+    generator = get_generator()
+    checker = get_checker()
+    rewriter = get_rewriter()
     start_time = time.time()
     try:
         # 1. Reecriture

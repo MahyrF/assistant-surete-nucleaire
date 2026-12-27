@@ -4,7 +4,7 @@
 On mocke retriever/generator/checker/rewriter pour tester uniquement la
 logique de chat() sans dépendre d'Ollama ni des index sur disque.
 """
-from unittest.mock import patch
+from unittest.mock import patch, MagicMock
 
 import pytest
 
@@ -25,15 +25,19 @@ def _make_chunk(i: int) -> Chunk:
 
 @pytest.fixture
 def mock_pipeline():
-    """Mocke les 4 composants du pipeline et les injecte dans api.main."""
-    with patch("assistant_surete_nucleaire.api.main.retriever") as retriever, \
-         patch("assistant_surete_nucleaire.api.main.generator") as generator, \
-         patch("assistant_surete_nucleaire.api.main.checker") as checker, \
-         patch("assistant_surete_nucleaire.api.main.rewriter") as rewriter:
-        generator.generate.return_value = "réponse générée"
-        checker.check.return_value = {"faithfulness_score": 0.9}
-        rewriter.rewrite.return_value = "question reformulée"
-        yield retriever, generator, checker, rewriter
+    with patch("assistant_surete_nucleaire.api.main.get_retriever") as retriever, \
+         patch("assistant_surete_nucleaire.api.main.get_generator") as generator, \
+         patch("assistant_surete_nucleaire.api.main.get_checker") as checker, \
+         patch("assistant_surete_nucleaire.api.main.get_rewriter") as rewriter:
+        retriever.return_value = MagicMock()
+        retriever.return_value.retrieve.return_value = []
+        generator.return_value = MagicMock()
+        generator.return_value.generate.return_value = "réponse générée"
+        checker.return_value = MagicMock()
+        checker.return_value.check.return_value = {"faithfulness_score": 0.9}
+        rewriter.return_value = MagicMock()
+        rewriter.return_value.rewrite.return_value = "question reformulée"
+        yield retriever.return_value, generator.return_value, checker.return_value, rewriter.return_value
 
 
 @pytest.mark.anyio
