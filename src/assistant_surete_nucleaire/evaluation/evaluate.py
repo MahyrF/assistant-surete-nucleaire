@@ -1,16 +1,11 @@
 # evaluation/evaluate.py
 
-import sys
-from unittest.mock import MagicMock
-
-# On crée un faux module pour langchain_community.chat_models.vertexai
-sys.modules['langchain_community.chat_models.vertexai'] = MagicMock()
-sys.modules['langchain_community.chat_models.vertexai'].ChatVertexAI = object()
-
 # assistant_surete_nucleaire/evaluation/evaluate.py
 import argparse
 import json
 import re
+import sys
+from unittest.mock import MagicMock
 
 import pandas as pd
 from tqdm import tqdm
@@ -23,6 +18,10 @@ from assistant_surete_nucleaire.retrieval.dense_retriever import DenseRetriever
 from assistant_surete_nucleaire.retrieval.hybrid_retriever import HybridRetriever
 from assistant_surete_nucleaire.retrieval.hyde_retriever import HydeRetriever
 from assistant_surete_nucleaire.retrieval.reranked_retriever import RerankedRetriever
+
+# On crée un faux module pour langchain_community.chat_models.vertexai
+sys.modules['langchain_community.chat_models.vertexai'] = MagicMock()
+sys.modules['langchain_community.chat_models.vertexai'].ChatVertexAI = object()
 
 
 def compute_retrieval_metrics(retrieved_ids: list[str], expected_ids: list[str], k: int = 10):
